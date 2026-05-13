@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>The Bubble & The Empire – সাউথ সি বাবল ও বড় পিট</title>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Cinzel+Decorative:wght@400;700;900&family=Noto+Serif+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --deep-ocean: #0a1628;
+      --bubble-blue: #1a3a5c;
+      --gold: #d4a843;
+      --gold-light: #f0d68a;
+      --foam: #e8f4f8;
+      --danger-red: #c0392b;
+      --navy: #0f1f3a;
+      --teal: #1a6b5a;
+      --cream: #fdf6e3;
+      --dark-cream: #e8dcc8;
+      --shadow-lg: 0 25px 60px rgba(0, 0, 0, 0.5);
+      --border-gold: 2px solid rgba(212, 168, 67, 0.5);
+      --radius-xl: 28px;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --transition-smooth: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1.2);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Hind Siliguri', 'Noto Serif Bengali', sans-serif;
+      background: var(--deep-ocean);
+      color: #e0dcd0;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+      line-height: 1.75;
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0a1628;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--gold);
+      border-radius: 6px;
+    }
+
+    /* ===== নেভিগেশন ===== */
+    .navbar {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      background: rgba(10, 22, 40, 0.92);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(212, 168, 67, 0.4);
+      box-shadow: 0 8px 40px rgba(0, 0, 0, 0.5);
+      transition: var(--transition-smooth);
+    }
+    .navbar-inner {
+      max-width: 1350px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 30px;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+    .brand {
+      font-family: 'Cinzel Decorative', cursive;
+      font-size: 1.7rem;
+      font-weight: 900;
+      background: linear-gradient(135deg, #f0d68a, #d4a843, #b8860b);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: 1.5px;
+      text-shadow: none;
+    }
+    .nav-menu {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .nav-menu a {
+      color: #c0b99a;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 9px 18px;
+      border-radius: 30px;
+      transition: var(--transition-smooth);
+      border: 1px solid transparent;
+      font-family: 'Cinzel Decorative', cursive;
+      letter-spacing: 0.6px;
+    }
+    .nav-menu a:hover,
+    .nav-menu a.active {
+      border-color: var(--gold);
+      color: var(--gold-light);
+      background: rgba(212, 168, 67, 0.08);
+      box-shadow: 0 0 22px rgba(212, 168, 67, 0.18);
+      transform: translateY(-2px);
+    }
+
+    /* ===== সেকশন কমন ===== */
+    .section {
+      min-height: 100vh;
+      padding: 130px 25px 60px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+    }
+    .section-tag {
+      display: inline-block;
+      background: rgba(212, 168, 67, 0.12);
+      border: 1px solid rgba(212, 168, 67, 0.3);
+      border-radius: 50px;
+      padding: 6px 18px;
+      font-size: 0.85rem;
+      color: var(--gold-light);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      font-family: 'Cinzel Decorative', cursive;
+    }
+    .section-title {
+      font-family: 'Cinzel Decorative', cursive;
+      font-size: 2.8rem;
+      text-align: center;
+      margin-bottom: 10px;
+      background: linear-gradient(180deg, #f0d68a 0%, #d4a843 50%, #9a6d1a 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      filter: drop-shadow(0 0 18px rgba(212, 168, 67, 0.3));
+    }
+    .section-subtitle {
+      font-size: 1.2rem;
+      color: #9a8b6a;
+      text-align: center;
+      max-width: 700px;
+      margin-bottom: 35px;
+      line-height: 1.9;
+    }
+
+    /* ===== কার্ড ===== */
+    .card {
+      background: rgba(18, 30, 50, 0.75);
+      backdrop-filter: blur(18px);
+      border: var(--border-gold);
+      border-radius: var(--radius-xl);
+      padding: 35px;
+      margin: 18px;
+      box-shadow: var(--shadow-lg);
+      transition: var(--transition-smooth);
+    }
+    .card:hover {
+      border-color: rgba(212, 168, 67, 0.7);
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.6), 0 0 35px rgba(212, 168, 67, 0.1);
+      transform: translateY(-4px);
+    }
+    .card-glass {
+      background: rgba(255, 255, 255, 0.04);
+      backdrop-filter: blur(25px);
+      border: 1px solid rgba(212, 168, 67, 0.25);
+    }
+
+    /* ===== বাটন ===== */
+    .btn {
+      background: linear-gradient(135deg, #d4a843, #b8860b);
+      border: none;
+      padding: 16px 36px;
+      margin: 10px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+      color: #0a1628;
+      text-decoration: none;
+      display: inline-block;
+      font-family: 'Cinzel Decorative', cursive;
+      letter-spacing: 1px;
+      box-shadow: 0 10px 30px rgba(212, 168, 67, 0.25);
+    }
+    .btn:hover {
+      transform: translateY(-5px) scale(1.04);
+      box-shadow: 0 18px 45px rgba(212, 168, 67, 0.4);
+    }
+    .btn-outline {
+      background: transparent;
+      border: 2px solid var(--gold);
+      color: var(--gold-light);
+      box-shadow: none;
+    }
+    .btn-outline:hover {
+      background: rgba(212, 168, 67, 0.12);
+    }
+    .btn-sm {
+      padding: 10px 22px;
+      font-size: 0.85rem;
+    }
+
+    /* ===== হিরো সেকশন ===== */
+    #home {
+      background: radial-gradient(ellipse at 50% 30%, #1a3050 0%, #0a1628 60%, #050d18 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .bubble-bg {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .floating-bubble {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.5), rgba(100, 180, 220, 0.15));
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      animation: floatUp 7s ease-in infinite;
+      opacity: 0;
+    }
+    @keyframes floatUp {
+      0% {
+        transform: translateY(105vh) scale(0.2);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.8;
+      }
+      85% {
+        opacity: 0.3;
+      }
+      100% {
+        transform: translateY(-15vh) scale(1.4);
+        opacity: 0;
+      }
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+    }
+    .hero-icons {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 50px;
+      margin: 25px 0;
+      flex-wrap: wrap;
+    }
+    .hero-icon-box {
+      text-align: center;
+      animation: gentleBob 4s ease-in-out infinite;
+    }
+    .hero-icon-box:nth-child(2) {
+      animation-delay: 1s;
+    }
+    .hero-icon-box .icon {
+      font-size: 7rem;
+      filter: drop-shadow(0 0 30px rgba(212, 168, 67, 0.5));
+      transition: transform 0.3s;
+    }
+    .hero-icon-box .icon:hover {
+      transform: scale(1.1) rotate(-5deg);
+    }
+    .hero-icon-box .label {
+      font-family: 'Cinzel Decorative', cursive;
+      font-size: 1.2rem;
+      color: var(--gold-light);
+      margin-top: 8px;
+    }
+    .hero-vs {
+      font-size: 3rem;
+      color: #e74c3c;
+      text-shadow: 0 0 30px #e74c3c;
+      animation: pulse 2s ease-in-out infinite;
+    }
+    @keyframes gentleBob {
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-12px);
+      }
+    }
+    @keyframes pulse {
+      0%,
+      100% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.25);
+      }
+    }
+
+    /* ===== বুদবুদ চার্ট সেকশন ===== */
+    #bubble-section {
+      background: linear-gradient(180deg, #0a1628 0%, #0d1f35 40%, #0a1628 100%);
+    }
+    .chart-container {
+      position: relative;
+      width: 100%;
+      max-width: 900px;
+      height: 450px;
+      background: rgba(15, 25, 45, 0.8);
+      border-radius: var(--radius-xl);
+      border: var(--border-gold);
+      overflow: hidden;
+      margin: 20px auto;
+      cursor: default;
+    }
+    .chart-svg {
+      width: 100%;
+      height: 100%;
+    }
+    .bubble-dot {
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .bubble-dot:hover {
+      filter: drop-shadow(0 0 15px gold);
+      transform: scale(1.3);
+    }
+    .chart-label {
+      font-family: 'Cinzel Decorative', cursive;
+      fill: var(--gold-light);
+      font-size: 14px;
+      text-anchor: middle;
+    }
+
+    /* ===== পিট ওয়ার ম্যাপ ===== */
+    #pitt-section {
+      background: linear-gradient(180deg, #0f1a0a 0%, #1a2e15 40%, #0f1a0a 100%);
+    }
+    .war-map-container {
+      position: relative;
+      width: 100%;
+      max-width: 1000px;
+      height: 500px;
+      background: rgba(20, 35, 20, 0.7);
+      border-radius: var(--radius-xl);
+      border: 1px solid rgba(100, 180, 100, 0.4);
+      overflow: hidden;
+      margin: 20px auto;
+      cursor: pointer;
+    }
+    .map-point {
+      position: absolute;
+      width: 40px;
+      height: 40px;
+      background: rgba(212, 168, 67, 0.5);
+      border-radius: 50%;
+      border: 2px solid var(--gold-light);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      animation: mapPulse 3s infinite;
+      transition: var(--transition-smooth);
+      z-index: 5;
+    }
+    .map-point:hover {
+      background: rgba(212, 168, 67, 0.85);
+      transform: scale(1.3);
+      z-index: 10;
+    }
+    @keyframes mapPulse {
+      0%,
+      100% {
+        box-shadow: 0 0 0 0 rgba(212, 168, 67, 0.6);
+      }
+      50% {
+        box-shadow: 0 0 0 25px rgba(212, 168, 67, 0);
+      }
+    }
+
+    /* ===== টাইমলাইন ===== */
+    #timeline-section {
+      background: linear-gradient(180deg, #0a1628 0%, #111828 50%, #0a1628 100%);
+    }
+    .timeline-scroll {
+      display: flex;
+      overflow-x: auto;
+      padding: 30px 15px;
+      gap: 22px;
+      max-width: 1200px;
+      margin: 20px auto;
+      scrollbar-width: thin;
+      scrollbar-color: var(--gold) transparent;
+    }
+    .timeline-card {
+      min-width: 180px;
+      background: rgba(20, 30, 50, 0.8);
+      border: 1px solid rgba(212, 168, 67, 0.3);
+      border-radius: var(--radius-lg);
+      padding: 22px 18px;
+      text-align: center;
+      flex-shrink: 0;
+      transition: var(--transition-smooth);
+      cursor: default;
+    }
+    .timeline-card:hover {
+      border-color: var(--gold);
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+    }
+    .timeline-year {
+      font-family: 'Cinzel Decorative', cursive;
+      font-size: 2rem;
+      color: var(--gold);
+      margin-bottom: 5px;
+    }
+
+    /* ===== মেমোরি প্যালেস ===== */
+    #memory-section {
+      background: radial-gradient(ellipse at center, #1a1a2e 0%, #0a0a18 100%);
+    }
+    .memory-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 22px;
+      max-width: 1150px;
+      margin: 30px auto;
+    }
+    .memory-room {
+      background: linear-gradient(160deg, #1e2840, #101828);
+      border: 2px solid #2a3a55;
+      border-radius: var(--radius-lg);
+      padding: 28px 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+      position: relative;
+      overflow: hidden;
+    }
+    .memory-room::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(212, 168, 67, 0.08) 0%, transparent 70%);
+      opacity: 0;
+      transition: 0.5s;
+    }
+    .memory-room:hover::after {
+      opacity: 1;
+    }
+    .memory-room:hover {
+      border-color: var(--gold);
+      transform: translateY(-10px);
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.7), 0 0 35px rgba(212, 168, 67, 0.15);
+    }
+    .memory-room .room-icon {
+      font-size: 3.5rem;
+      margin-bottom: 12px;
+    }
+    .memory-room h3 {
+      color: var(--gold-light);
+      font-family: 'Cinzel Decorative', cursive;
+      font-size: 1.1rem;
+    }
+
+    /* ===== মোডাল ===== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 10, 20, 0.88);
+      z-index: 2000;
+      display: none;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+    .modal-overlay.active {
+      display: flex;
+    }
+    .modal-dialog {
+      background: #111d30;
+      border: 2px solid var(--gold);
+      border-radius: var(--radius-xl);
+      padding: 35px 30px;
+      max-width: 650px;
+      width: 100%;
+      text-align: center;
+      position: relative;
+      animation: modalIn 0.4s ease;
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.7);
+    }
+    @keyframes modalIn {
+      from {
+        transform: scale(0.8) translateY(-40px);
+        opacity: 0;
+      }
+      to {
+        transform: scale(1) translateY(0);
+        opacity: 1;
+      }
+    }
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 20px;
+      font-size: 2rem;
+      cursor: pointer;
+      color: var(--gold);
+      transition: 0.3s;
+      background: none;
+      border: none;
+    }
+    .modal-close:hover {
+      color: #e74c3c;
+      transform: rotate(90deg);
+    }
+    .modal-icon {
+      font-size: 5rem;
+      margin: 10px 0;
+    }
+
+    /* ===== ফুটার ===== */
+    .footer {
+      text-align: center;
+      padding: 40px;
+      background: #050d18;
+      border-top: 2px solid var(--gold);
+      color: #7a6e50;
+      font-size: 0.95rem;
+    }
+
+    /* ===== রেস্পন্সিভ ===== */
+    @media (max-width: 768px) {
+      .section-title {
+        font-size: 2rem;
+      }
+      .hero-icon-box .icon {
+        font-size: 4.5rem;
+      }
+      .hero-vs {
+        font-size: 2rem;
+      }
+      .chart-container {
+        height: 300px;
+      }
+      .war-map-container {
+        height: 320px;
+      }
+      .navbar-inner {
+        justify-content: center;
+      }
+      .nav-menu a {
+        font-size: 0.8rem;
+        padding: 7px 13px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========== নেভিগেশন ========== -->
+  <nav class="navbar" id="navbar">
+    <div class="navbar-inner">
+      <span class="brand">🫧 The Bubble &amp; Empire ⚓</span>
+      <div class="nav-menu">
+        <a href="#home" class="active">🏠 প্রাসাদ</a>
+        <a href="#bubble-section">🫧 সাউথ সি বাবল</a>
+        <a href="#pitt-section">⚓ বড় পিট</a>
+        <a href="#timeline-section">⏳ টাইমলাইন</a>
+        <a href="#memory-section">🧠 স্মৃতিপ্রাসাদ</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ========== হিরো সেকশন ========== -->
+  <section class="section" id="home">
+    <div class="bubble-bg" id="bubbleBg"></div>
+    <div class="hero-content">
+      <span class="section-tag">১৭২০ — ১৭৬৩</span>
+      <h1 class="section-title" style="font-size:3.2rem;">The Bubble &amp; The Empire</h1>
+      <p class="section-subtitle">
+        একদিকে ধ্বংসাত্মক অর্থনৈতিক বুদবুদ — <strong>সাউথ সি বাবল</strong> (১৭২০)<br>
+        অন্যদিকে বিশ্ববিজয়ী সাম্রাজ্যের স্থপতি — <strong>বড় পিট</strong> (১৭৫৬-১৭৬৩)<br>
+        ইতিহাসের দুই বিস্ময়কর অধ্যায় — এবার চোখের সামনে!
+      </p>
+      <div class="hero-icons">
+        <div class="hero-icon-box">
+          <div class="icon">🫧</div>
+          <div class="label">সাউথ সি বাবল</div>
+        </div>
+        <div class="hero-vs">⚡</div>
+        <div class="hero-icon-box">
+          <div class="icon">⚓</div>
+          <div class="label">বড় পিট</div>
+        </div>
+      </div>
+      <div style="margin-top:20px; display:flex; flex-wrap:wrap; justify-content:center; gap:12px;">
+        <a href="#bubble-section" class="btn">🫧 বুদবুদের গল্প</a>
+        <a href="#pitt-section" class="btn btn-outline">⚓ যুদ্ধ মন্ত্রীর কৌশল</a>
+        <a href="#timeline-section" class="btn btn-outline">⏳ টাইমলাইন</a>
+        <a href="#memory-section" class="btn btn-outline">🧠 জাদুঘর</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== সাউথ সি বাবল সেকশন ========== -->
+  <section class="section" id="bubble-section">
+    <span class="section-tag">অর্থনৈতিক বিপর্যয়</span>
+    <h2 class="section-title">🫧 দক্ষিণ সাগরের বুদবুদ</h2>
+    <p class="section-subtitle">
+      <strong>South Sea Bubble (১৭২০)</strong> — ব্রিটিশ ইতিহাসের প্রথম ভয়াবহ শেয়ার বাজার কেলেঙ্কারি।
+      একটি কোম্পানি, মিথ্যা প্রতিশ্রুতি, আর লোভের আগুন — সব মিলে তৈরি হয়েছিল এক বিশাল বুদবুদ যা ফাটতেই হয়।
+    </p>
+
+    <!-- ইন্টারেক্টিভ চার্ট -->
+    <div class="chart-container" id="chartContainer">
+      <svg class="chart-svg" viewBox="0 0 800 400" id="bubbleChart">
+        <!-- গ্রিড লাইন -->
+        <line x1="80" y1="30" x2="80" y2="340" stroke="rgba(212,168,67,0.3)" stroke-width="1"/>
+        <line x1="80" y1="340" x2="760" y2="340" stroke="rgba(212,168,67,0.5)" stroke-width="2"/>
+        <!-- Y অক্ষ লেবেল -->
+        <text x="60" y="60" fill="#d4a843" font-size="12" text-anchor="end">£1000</text>
+        <text x="60" y="130" fill="#d4a843" font-size="12" text-anchor="end">£750</text>
+        <text x="60" y="200" fill="#d4a843" font-size="12" text-anchor="end">£500</text>
+        <text x="60" y="270" fill="#d4a843" font-size="12" text-anchor="end">£250</text>
+        <text x="60" y="340" fill="#d4a843" font-size="12" text-anchor="end">£0</text>
+        <!-- X অক্ষ -->
+        <text x="150" y="365" fill="#d4a843" font-size="11" text-anchor="middle">জানু</text>
+        <text x="280" y="365" fill="#d4a843" font-size="11" text-anchor="middle">মার্চ</text>
+        <text x="410" y="365" fill="#d4a843" font-size="11" text-anchor="middle">জুন</text>
+        <text x="540" y="365" fill="#d4a843" font-size="11" text-anchor="middle">আগস্ট</text>
+        <text x="670" y="365" fill="#d4a843" font-size="11" text-anchor="middle">ডিসেম্বর</text>
+        <!-- বুদবুদ পাথ -->
+        <path d="M120,320 Q200,310 260,240 Q310,180 380,100 Q440,40 500,70 Q560,100 600,180 Q640,260 680,310 Q720,340 750,335"
+        fill="none" stroke="rgba(212,168,67,0.7)" stroke-width="3" stroke-dasharray="8,4"/>
+        <!-- ডাটা পয়েন্ট -->
+        <circle cx="120" cy="320" r="8" fill="#d4a843" class="bubble-dot" data-info="জানুয়ারি: £128"/>
+        <circle cx="220" cy="280" r="8" fill="#d4a843" class="bubble-dot" data-info="ফেব্রুয়ারি: £175"/>
+        <circle cx="310" cy="200" r="8" fill="#d4a843" class="bubble-dot" data-info="মার্চ: £280"/>
+        <circle cx="380" cy="100" r="12" fill="#e74c3c" class="bubble-dot" data-info="জুন: £890 — চূড়ান্ত উন্মাদনা!"/>
+        <circle cx="470" cy="55" r="16" fill="#ff0000" class="bubble-dot" data-info="আগস্ট: £1000 — সর্বোচ্চ! বুদবুদ ফাটার আগে"/>
+        <circle cx="560" cy="120" r="8" fill="#e74c3c" class="bubble-dot" data-info="সেপ্টেম্বর: £700 — পতন শুরু"/>
+        <circle cx="640" cy="220" r="8" fill="#d4a843" class="bubble-dot" data-info="অক্টোবর: £290"/>
+        <circle cx="720" cy="320" r="8" fill="#888" class="bubble-dot" data-info="ডিসেম্বর: £125 — সর্বস্বান্ত"/>
+        <!-- বুদবুদ ইলাস্ট্রেশন -->
+        <circle cx="470" cy="55" r="30" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="1" opacity="0.5">
+          <animate attributeName="r" from="30" to="50" dur="1.5s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" from="0.5" to="0" dur="1.5s" repeatCount="indefinite"/>
+        </circle>
+      </svg>
+    </div>
+    <p style="color:#9a8b6a; margin-top:8px; font-size:0.9rem;">📈 চার্টের বিন্দুতে হোভার করো — শেয়ারের দাম দেখবে!</p>
+
+    <!-- বিস্তারিত তথ্য কার্ড -->
+    <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:20px; max-width:1100px; margin-top:30px;">
+      <div class="card card-glass" style="flex:1; min-width:280px;" onclick="openBubbleModal('cause')">
+        <h3 style="color:#f0d68a;">🔍 বুদবুদ তৈরির কারণ</h3>
+        <p style="margin-top:10px;">সাউথ সি কোম্পানি মিথ্যা প্রতিশ্রুতি দেয় — দক্ষিণ আমেরিকায় সোনা-রুপার খনি! লোভে পড়ে মানুষ শেয়ার কিনতে শুরু করে। দাম বাড়তে থাকে অবাস্তবভাবে।</p>
+        <span class="btn btn-sm btn-outline" style="margin-top:12px;">বিস্তারিত দেখো</span>
+      </div>
+      <div class="card card-glass" style="flex:1; min-width:280px;" onclick="openBubbleModal('burst')">
+        <h3 style="color:#e74c3c;">💥 বুদবুদ ফাটা</h3>
+        <p style="margin-top:10px;">বিনিয়োগকারীরা বুঝতে পারেন আসলে কোনো লাভ নেই। সাথে সাথে সবাই শেয়ার বিক্রি শুরু করে। £1000 থেকে নেমে আসে £125-এ!</p>
+        <span class="btn btn-sm btn-outline" style="margin-top:12px;">বিস্তারিত দেখো</span>
+      </div>
+      <div class="card card-glass" style="flex:1; min-width:280px;" onclick="openBubbleModal('result')">
+        <h3 style="color:#f0d68a;">📉 ফলাফল</h3>
+        <p style="margin-top:10px;">হাজার হাজার মানুষ সর্বস্বান্ত। ব্রিটেনের অর্থনীতি ধ্বংসের মুখে। রবার্ট ওয়ালপোলকে ডাকা হয় সংকট সামলাতে।</p>
+        <span class="btn btn-sm btn-outline" style="margin-top:12px;">বিস্তারিত দেখো</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== বড় পিট সেকশন ========== -->
+  <section class="section" id="pitt-section">
+    <span class="section-tag">সাম্রাজ্যের স্থপতি</span>
+    <h2 class="section-title">⚓ যুদ্ধ মন্ত্রী বড় পিট</h2>
+    <p class="section-subtitle">
+      <strong>William Pitt the Elder (১৭০৮–১৭৭৮)</strong> — সপ্তবর্ষীয় যুদ্ধের মহানায়ক।
+      তাঁর রণকৌশল, নৌবাহিনীর আধুনিকায়ন, এবং মেধাভিত্তিক নেতৃত্ব ব্রিটেনকে বিশ্বের এক নম্বর শক্তিতে পরিণত করে।
+    </p>
+
+    <!-- যুদ্ধ ম্যাপ -->
+    <div class="war-map-container" id="warMap">
+      <div style="position:absolute; top:0; left:0; width:100%; height:100%; background: linear-gradient(135deg, #1a3a2a 0%, #0d2a15 30%, #1a3a2a 60%, #0a1a0a 100%); pointer-events:none;"></div>
+      <!-- ইউরোপ -->
+      <div class="map-point" style="top:30%; left:35%;" onclick="openPittModal('prussia')" title="প্রুশিয়ার সাথে জোট">🇩🇪</div>
+      <!-- ভারত -->
+      <div class="map-point" style="top:55%; left:65%;" onclick="openPittModal('india')" title="পলাশী ও বন্দিবাস">🇮🇳</div>
+      <!-- কানাডা -->
+      <div class="map-point" style="top:15%; left:20%;" onclick="openPittModal('canada')" title="কানাডা বিজয়">🍁</div>
+      <!-- নৌবহর -->
+      <div class="map-point" style="top:40%; left:50%;" onclick="openPittModal('navy')" title="নৌবাহিনী">🚢</div>
+      <!-- আফ্রিকা -->
+      <div class="map-point" style="top:50%; left:30%;" onclick="openPittModal('africa')" title="আফ্রিকা অভিযান">🌍</div>
+      <p style="position:absolute; bottom:10px; left:50%; transform:translateX(-50%); color:#8a9a7a; font-size:0.8rem; pointer-events:none;">🗺️ পয়েন্টে ক্লিক করো — বিস্তারিত জানতে</p>
+    </div>
+
+    <!-- অবদান কার্ড -->
+    <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:20px; max-width:1150px; margin-top:30px;">
+      <div class="card card-glass" style="flex:1; min-width:260px;">
+        <h3 style="color:#f0d68a;">🚢 নৌবাহিনী</h3>
+        <p>ব্রিটিশ নৌবহরকে শক্তিশালী করে ফরাসি নৌবাহিনীকে চারদিক থেকে ঘিরে ফেলার পরিকল্পনা।</p>
+      </div>
+      <div class="card card-glass" style="flex:1; min-width:260px;">
+        <h3 style="color:#f0d68a;">🤝 প্রুশিয়া জোট</h3>
+        <p>ফ্রান্সকে ইউরোপে ব্যস্ত রাখতে প্রুশিয়ার রাজা ফ্রেডেরিককে আর্থিক সহায়তা — কৌশলগত মাস্টারস্ট্রোক।</p>
+      </div>
+      <div class="card card-glass" style="flex:1; min-width:260px;">
+        <h3 style="color:#f0d68a;">🎖️ মেধাভিত্তিক নিয়োগ</h3>
+        <p>বংশমর্যাদা নয়, মেধাকে প্রাধান্য। জেমস উলফ-এর মতো তরুণ সেনানায়কদের খুঁজে বের করে দায়িত্ব দেন।</p>
+      </div>
+      <div class="card card-glass" style="flex:1; min-width:260px;">
+        <h3 style="color:#f0d68a;">🗣️ মনস্তাত্ত্বিক নেতৃত্ব</h3>
+        <p>তাঁর জ্বালাময়ী বক্তৃতায় সৈনিক থেকে পার্লামেন্ট — সবাই যুদ্ধের জন্য উজ্জীবিত হয়ে উঠত।</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== টাইমলাইন সেকশন ========== -->
+  <section class="section" id="timeline-section">
+    <span class="section-tag">ঘটনাক্রম</span>
+    <h2 class="section-title">⏳ টাইমলাইন</h2>
+    <p class="section-subtitle">১৭১১ থেকে ১৭৬৩ — বুদবুদ থেকে সাম্রাজ্যের পথ</p>
+    <div class="timeline-scroll">
+      <div class="timeline-card"><div class="timeline-year">১৭১১</div>সাউথ সি কোম্পানি গঠন</div>
+      <div class="timeline-card"><div class="timeline-year">১৭২০</div>বুদবুদ ফাটে — শেয়ার ধস</div>
+      <div class="timeline-card"><div class="timeline-year">১৭২১</div>ওয়ালপোল সংকট সমাধান</div>
+      <div class="timeline-card"><div class="timeline-year">১৭৫৬</div>সপ্তবর্ষীয় যুদ্ধ শুরু</div>
+      <div class="timeline-card"><div class="timeline-year">১৭৫৭</div>পিট যুদ্ধ মন্ত্রী নিযুক্ত</div>
+      <div class="timeline-card"><div class="timeline-year">১৭৫৭</div>পলাশীর যুদ্ধ — ভারত</div>
+      <div class="timeline-card"><div class="timeline-year">১৭৫৯</div>কানাডা বিজয়</div>
+      <div class="timeline-card"><div class="timeline-year">১৭৬০</div>বন্দিবাসের যুদ্ধ</div>
+      <div class="timeline-card"><div class="timeline-year">১৭৬৩</div>প্যারিস চুক্তি — ব্রিটেন জয়ী</div>
+      <div class="timeline-card" style="border-color:#e74c3c;"><div class="timeline-year">🏆</div>ব্রিটেন বিশ্বশক্তি</div>
+    </div>
+    <div class="card card-glass" style="max-width:700px; text-align:center; margin-top:20px;">
+      <h3 style="color:#f0d68a;">🔗 সংযোগ</h3>
+      <p>সাউথ সি বাবলের পর ওয়ালপোলের নেতৃত্ব ব্রিটেনকে স্থিতিশীল করে। সেই স্থিতিশীলতার উপর দাঁড়িয়েই কয়েক দশক পর বড় পিট বিশ্বজয় করেন।</p>
+    </div>
+  </section>
+
+  <!-- ========== মেমোরি প্যালেস ========== -->
+  <section class="section" id="memory-section">
+    <span class="section-tag">Method of Loci</span>
+    <h2 class="section-title">🧠 স্মৃতিপ্রাসাদ</h2>
+    <p class="section-subtitle">প্রতিটি ঘরে ঢুকে ইতিহাস অনুভব করো — চিরদিনের জন্য মনে রাখার জাদু</p>
+    <div class="memory-grid">
+      <div class="memory-room" onclick="openMemory('bubble-room')">
+        <div class="room-icon">🫧</div>
+        <h3>বুদবুদ কক্ষ</h3>
+        <p style="color:#9a8b6a;">সাউথ সি বাবল</p>
+      </div>
+      <div class="memory-room" onclick="openMemory('walpole-room')">
+        <div class="room-icon">💼</div>
+        <h3>ওয়ালপোল কক্ষ</h3>
+        <p style="color:#9a8b6a;">সংকট সমাধান</p>
+      </div>
+      <div class="memory-room" onclick="openMemory('navy-room')">
+        <div class="room-icon">🚢</div>
+        <h3>নৌবহর কক্ষ</h3>
+        <p style="color:#9a8b6a;">পিটের নৌশক্তি</p>
+      </div>
+      <div class="memory-room" onclick="openMemory('plassey-room')">
+        <div class="room-icon">🇮🇳</div>
+        <h3>পলাশী কক্ষ</h3>
+        <p style="color:#9a8b6a;">১৭৫৭ · ভারত</p>
+      </div>
+      <div class="memory-room" onclick="openMemory('canada-room')">
+        <div class="room-icon">🍁</div>
+        <h3>কানাডা কক্ষ</h3>
+        <p style="color:#9a8b6a;">ফরাসি বিতাড়ন</p>
+      </div>
+      <div class="memory-room" onclick="openMemory('empire-room')">
+        <div class="room-icon">👑</div>
+        <h3>সাম্রাজ্য কক্ষ</h3>
+        <p style="color:#9a8b6a;">বিশ্বশক্তি</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== মোডাল ========== -->
+  <div class="modal-overlay" id="mainModal">
+    <div class="modal-dialog">
+      <button class="modal-close" onclick="closeMainModal()">✖</button>
+      <div class="modal-icon" id="modalIcon"></div>
+      <h2 id="modalTitle" style="color:#f0d68a; font-family:'Cinzel Decorative',cursive;"></h2>
+      <p id="modalBody" style="font-size:1.1rem; line-height:2; margin-top:15px;"></p>
+    </div>
+  </div>
+
+  <!-- ========== ফুটার ========== -->
+  <footer class="footer">
+    <p>🫧 The Bubble &amp; The Empire ⚓ | © ২০২৬ — ইতিহাস মনে রাখার সবচেয়ে মজার উপায়</p>
+    <p style="margin-top:8px;">সাউথ সি বাবল (১৭২০) ও বড় পিটের সপ্তবর্ষীয় যুদ্ধ (১৭৫৬-১৭৬৩)</p>
+  </footer>
+
+  <!-- ========== স্ক্রিপ্ট ========== -->
+  <script>
+    // ===== বুদবুদ ব্যাকগ্রাউন্ড =====
+    const bubbleBg = document.getElementById('bubbleBg');
+    for (let i = 0; i < 30; i++) {
+      const bubble = document.createElement('div');
+      bubble.classList.add('floating-bubble');
+      const size = Math.random() * 50 + 20;
+      bubble.style.width = size + 'px';
+      bubble.style.height = size + 'px';
+      bubble.style.left = Math.random() * 95 + '%';
+      bubble.style.animationDelay = Math.random() * 8 + 's';
+      bubble.style.animationDuration = Math.random() * 6 + 5 + 's';
+      bubbleBg.appendChild(bubble);
+    }
+
+    // ===== চার্ট ডট হোভার =====
+    document.querySelectorAll('.bubble-dot').forEach(dot => {
+      dot.addEventListener('mouseenter', function(e) {
+        const info = this.getAttribute('data-info');
+        const tooltip = document.createElement('div');
+        tooltip.textContent = info;
+        tooltip.style.cssText = `
+        position: fixed; top: ${e.clientY - 40}px; left: ${e.clientX + 15}px;
+        background: #111d30; color: #f0d68a; padding: 8px 15px; border-radius: 8px;
+        border: 1px solid #d4a843; font-size: 0.85rem; z-index: 999; pointer-events: none;
+        font-family: 'Cinzel Decorative', cursive;
+      `;
+        tooltip.id = 'chartTooltip';
+        document.body.appendChild(tooltip);
+    });
+      dot.addEventListener('mouseleave', function() {
+        const tip = document.getElementById('chartTooltip');
+        if (tip) tip.remove();
+      });
+    });
+
+    // ===== বুদবুদ মোডাল =====
+    const bubbleDetails = {
+      cause: {
+        icon: '🔍',
+        title: 'বুদবুদ তৈরির কারণ',
+        body: '১৭১১ সালে সাউথ সি কোম্পানি গঠিত হয়। ব্রিটিশ সরকার কোম্পানিটিকে দক্ষিণ আমেরিকায় বাণিজ্যের একচেটিয়া অধিকার দেয় — বিনিময়ে কোম্পানি সরকারের জাতীয় ঋণের দায়িত্ব নেয়।<br><br>কোম্পানি মিথ্যা প্রচারণা চালায় যে মেক্সিকো ও পেরুতে সোনা-রুপার খনি আছে। লোভে পড়ে মানুষ পাগলের মতো শেয়ার কিনতে শুরু করে। জানুয়ারি ১৭২০-তে শেয়ারের দাম £১২৮ ছিল — আগস্টে তা পৌঁছায় £১০০০-এ!'
+      },
+      burst: {
+        icon: '💥',
+        title: 'বুদবুদ ফেটে যাওয়া',
+        body: 'বিনিয়োগকারীরা ধীরে ধীরে বুঝতে পারেন যে কোম্পানির প্রকৃত লাভ কিছুই নেই এবং দক্ষিণ আমেরিকায় বাণিজ্যের সুযোগ সীমিত। আতঙ্ক ছড়িয়ে পড়ে — সবাই একসাথে শেয়ার বিক্রি শুরু করে।<br><br>পানির বুদবুদ যেমন হঠাৎ ফেটে যায়, শেয়ার বাজারও তেমনি ধসে পড়ে। £১০০০ থেকে দাম নেমে আসে £১২৫-এ — কয়েক সপ্তাহের মধ্যে! এটি ছিল ব্রিটেনের প্রথম বড় শেয়ার বাজার বিপর্যয়।'
+      },
+      result: {
+        icon: '📉',
+        title: 'ফলাফল ও ওয়ালপোল',
+        body: 'হাজার হাজার মানুষ সর্বস্বান্ত হয় — ধনী থেকে গরিব, সবাই ক্ষতিগ্রস্ত। ব্রিটেনের অর্থনীতি চরম সংকটে পড়ে। এই বিপর্যয় কাটিয়ে ওঠার জন্য <strong>রবার্ট ওয়ালপোল</strong>-কে দায়িত্ব দেওয়া হয়।<br><br>ওয়ালপোল দক্ষতার সাথে পরিস্থিতি সামাল দেন এবং ব্রিটেনের প্রথম কার্যকর প্রধানমন্ত্রী হিসেবে পরিচিত হন। এই ঘটনা থেকে শিক্ষা নিয়ে পরবর্তীতে শেয়ার বাজারের নিয়ন্ত্রণ ব্যবস্থা গড়ে ওঠে।'
+      }
+    };
+
+    window.openBubbleModal = function(key) {
+      const data = bubbleDetails[key];
+      if (!data) return;
+      document.getElementById('modalIcon').textContent = data.icon;
+      document.getElementById('modalTitle').textContent = data.title;
+      document.getElementById('modalBody').innerHTML = data.body;
+      document.getElementById('mainModal').classList.add('active');
+    };
+
+    // ===== পিট মোডাল =====
+    const pittDetails = {
+      prussia: {
+        icon: '🇩🇪',
+        title: 'প্রুশিয়ার সাথে জোট',
+        body: 'বড় পিট বুঝেছিলেন — ইউরোপের মাটিতে ফ্রান্সকে ব্যস্ত রাখতে হবে। তাই তিনি প্রুশিয়ার রাজা <strong>ফ্রেডেরিক দ্য গ্রেট</strong>-কে বিপুল আর্থিক সহায়তা দেন।<br><br>এর ফলে ফরাসি বাহিনী ইউরোপীয় যুদ্ধক্ষেত্রে আটকে পড়ে। ব্রিটিশরা সুযোগ পায় আমেরিকা ও ভারতে নিজেদের শক্তি বাড়ানোর। এটি ছিল এক অসাধারণ কৌশলগত সিদ্ধান্ত।'
+      },
+      india: {
+        icon: '🇮🇳',
+        title: 'ভারতে ঔপনিবেশিক বিজয়',
+        body: 'পিটের সময়েই <strong>রবার্ট ক্লাইভ</strong> পলাশীর যুদ্ধ (১৭৫৭) এবং বন্দিবাসের যুদ্ধে (১৭৬০) জয়লাভ করেন।<br><br>পলাশীতে সিরাজ-উদ-দৌলার পরাজয় এবং বন্দিবাসে ফরাসিদের চূড়ান্ত পরাজয় ভারতে ব্রিটিশ শাসনের ভিত্তি মজবুত করে। পিটের দূরদৃষ্টি ও ক্লাইভের সাহস — দুইয়ে মিলে ভারত ব্রিটিশ সাম্রাজ্যের "মুকুটের রত্ন" হয়ে ওঠে।'
+      },
+      canada: {
+        icon: '🍁',
+        title: 'কানাডা বিজয়',
+        body: 'পিটের রণকৌশলের ফলেই ব্রিটিশরা কানাডা থেকে ফরাসিদের বিতাড়িত করতে সক্ষম হয়। <strong>জেমস উলফ</strong>-এর নেতৃত্বে ১৭৫৯ সালে কুইবেক দখল করা হয়।<br><br>উলফ নিজে যুদ্ধে নিহত হলেও তাঁর বিজয় উত্তর আমেরিকায় ফরাসি শাসনের অবসান ঘটায়। কানাডা ব্রিটিশ সাম্রাজ্যের অংশ হয় — পিটের দূরদর্শী নেতৃত্বের আরেকটি উজ্জ্বল উদাহরণ।'
+      },
+      navy: {
+        icon: '🚢',
+        title: 'নৌবাহিনীর আধুনিকায়ন',
+        body: 'পিট বিশ্বাস করতেন — "ব্রিটেনের আসল শক্তি তার নৌবাহিনী।" তিনি ব্রিটিশ নৌবহরকে ব্যাপকভাবে শক্তিশালী করেন।<br><br>তাঁর পরিকল্পনা ছিল ফরাসি নৌবাহিনীকে চারদিক থেকে ঘিরে ফেলা — যাতে ফ্রান্স তার উপনিবেশগুলোতে সৈন্য ও রসদ পাঠাতে না পারে। এই নৌ-অবরোধ ফরাসিদের দুর্বল করে এবং ব্রিটিশদের বিজয় নিশ্চিত করে।'
+      },
+      africa: {
+        icon: '🌍',
+        title: 'আফ্রিকা ও বৈশ্বিক অভিযান',
+        body: 'পিটের বৈশ্বিক দৃষ্টিভঙ্গি ছিল অসাধারণ। তিনি কেবল ইউরোপ-আমেরিকা-ভারত নয়, আফ্রিকাতেও ফরাসি ঘাঁটিগুলোতে আক্রমণ চালান।<br><br>সেনেগাল ও অন্যান্য ফরাসি বাণিজ্যকেন্দ্র দখল করে ব্রিটেন তার বৈশ্বিক প্রভাব বিস্তার করে। পিট বুঝতেন — বিশ্বব্যাপী শক্তি হতে গেলে সব মহাদেশেই উপস্থিতি দরকার।'
+      }
+    };
+
+    window.openPittModal = function(key) {
+      const data = pittDetails[key];
+      if (!data) return;
+      document.getElementById('modalIcon').textContent = data.icon;
+      document.getElementById('modalTitle').textContent = data.title;
+      document.getElementById('modalBody').innerHTML = data.body;
+      document.getElementById('mainModal').classList.add('active');
+    };
+
+    // ===== মেমোরি রুম =====
+    const memoryData = {
+      'bubble-room': {
+        icon: '🫧',
+        title: 'বুদবুদ কক্ষ — সাউথ সি বাবল',
+        body: '১৭২০ সালে সাউথ সি কোম্পানির শেয়ার £১২৮ থেকে £১০০০-এ পৌঁছায় — তারপর ধসে নামে £১২৫-এ। মিথ্যা প্রতিশ্রুতি আর লোভের চূড়ান্ত পরিণতি।<br><br>🧠 <strong>মনে রাখার চাবি:</strong> "বুদবুদ যত বড়ই হোক — ফাটবেই!"'
+      },
+      'walpole-room': {
+        icon: '💼',
+        title: 'ওয়ালপোল কক্ষ — সংকট সমাধান',
+        body: 'সাউথ সি বাবলের পর রবার্ট ওয়ালপোল ব্রিটেনের প্রথম কার্যকর প্রধানমন্ত্রী হিসেবে অর্থনীতি পুনরুদ্ধার করেন।<br><br>🧠 <strong>মনে রাখার চাবি:</strong> "বিপর্যয়ের পরেই আসে স্থিতিশীলতার সূচনা।"'
+      },
+      'navy-room': {
+        icon: '🚢',
+        title: 'নৌবহর কক্ষ — পিটের নৌশক্তি',
+        body: 'বড় পিট ব্রিটিশ নৌবাহিনীকে আধুনিকায়ন করে ফরাসিদের চারদিক থেকে ঘিরে ফেলেন। তাঁর মতে নৌবাহিনীই ব্রিটেনের আসল শক্তি।<br><br>🧠 <strong>মনে রাখার চাবি:</strong> "সমুদ্র যার — বিশ্ব তার!"'
+      },
+      'plassey-room': {
+        icon: '🇮🇳',
+        title: 'পলাশী কক্ষ — ভারত বিজয়',
+        body: '১৭৫৭ সালে রবার্ট ক্লাইভ পলাশীর যুদ্ধে জয়ী হন। পিটের সমর্থনেই এই বিজয় সম্ভব হয়। ভারত ধীরে ধীরে ব্রিটিশ সাম্রাজ্যের "মুকুটের রত্ন" হয়ে ওঠে।<br><br>🧠 <strong>মনে রাখার চাবি:</strong> "পলাশী-বন্দিবাস — ভারতের ভাগ্যে ব্রিটিশ শাসন।"'
+      },
+      'canada-room': {
+        icon: '🍁',
+        title: 'কানাডা কক্ষ — ফরাসি বিতাড়ন',
+        body: 'জেমস উলফের নেতৃত্বে ১৭৫৯ সালে কুইবেক দখল। উত্তর আমেরিকা থেকে ফরাসিদের চিরতরে বিতাড়ন।<br><br>🧠 <strong>মনে রাখার চাবি:</strong> "কুইবেকের পতন — আমেরিকায় ব্রিটিশ আধিপত্য।"'
+      },
+      'empire-room': {
+        icon: '👑',
+        title: 'সাম্রাজ্য কক্ষ — বিশ্বশক্তি',
+        body: '১৭৬৩ সালে প্যারিস চুক্তির মাধ্যমে সপ্তবর্ষীয় যুদ্ধ শেষ হয়। ব্রিটেন বিশ্বের প্রধান ঔপনিবেশিক শক্তিতে পরিণত হয়। বড় পিটকে বলা হয় আধুনিক ব্রিটিশ সাম্রাজ্যের নির্মাতা।<br><br>🧠 <strong>মনে রাখার চাবি:</strong> "একজন পিট — এক পৃথিবী জুড়ে সাম্রাজ্য!"'
+      }
+    };
+
+    window.openMemory = function(key) {
+      const data = memoryData[key];
+      if (!data) return;
+      document.getElementById('modalIcon').textContent = data.icon;
+      document.getElementById('modalTitle').textContent = data.title;
+      document.getElementById('modalBody').innerHTML = data.body;
+      document.getElementById('mainModal').classList.add('active');
+    };
+
+    // ===== মোডাল ক্লোজ =====
+    window.closeMainModal = function() {
+      document.getElementById('mainModal').classList.remove('active');
+    };
+    document.getElementById('mainModal').addEventListener('click', function(e) {
+      if (e.target === this) closeMainModal();
+    });
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') closeMainModal();
+    });
+
+    // ===== স্মুথ স্ক্রল ও নেভ হাইলাইট =====
+    document.querySelectorAll('.nav-menu a').forEach(link => {
+      link.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        document.querySelectorAll('.nav-menu a').forEach(l => l.classList.remove('active'));
+        this.classList.add('active');
+      });
+    });
+
+    window.addEventListener('scroll', () => {
+      const sections = document.querySelectorAll('.section');
+      const navLinks = document.querySelectorAll('.nav-menu a');
+      let current = '';
+      sections.forEach(sec => {
+        const top = sec.getBoundingClientRect().top;
+        if (top < 200) current = sec.getAttribute('id');
+      });
+      navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === '#' + current) link.classList.add('active');
+      });
+    });
+
+    console.log('🫧 The Bubble & The Empire ⚓ — রেডি!');
+    console.log('সাউথ সি বাবল ও বড় পিটের ইতিহাস অন্বেষণ করো!');
+  </script>
+</body>
+</html>
